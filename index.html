@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desafio das Combinações PRO</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#0f172a,#1e3a8a,#2563eb,#0f172a);
+    background-size:400% 400%;
+    animation:fundo 12s ease infinite;
+}
+
+@keyframes fundo{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:420px;
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+}
+
+h1{
+    text-align:center;
+    color:#2563eb;
+    margin-bottom:15px;
+}
+
+.sub{
+    text-align:center;
+    color:#555;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    font-size:20px;
+    text-align:center;
+    border:2px solid #2563eb;
+    border-radius:12px;
+}
+
+button{
+    width:100%;
+    margin-top:15px;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#2563eb;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+.info{
+    display:flex;
+    justify-content:space-between;
+    margin-top:20px;
+    font-weight:bold;
+}
+
+.barra{
+    margin-top:20px;
+    height:20px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progresso{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#22c55e,#16a34a);
+    transition:.5s;
+}
+
+#resultado{
+    text-align:center;
+    margin-top:20px;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.historico{
+    margin-top:20px;
+}
+
+ul{
+    max-height:180px;
+    overflow-y:auto;
+}
+
+li{
+    padding:5px;
+}
+
+footer{
+    margin-top:15px;
+    text-align:center;
+    color:#777;
+    font-size:13px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>🔐 Desafio das Combinações PRO</h1>
+
+<p class="sub">
+Descubra a combinação secreta de 3 letras.
+</p>
+
+<input
+type="text"
+id="palpite"
+maxlength="3"
+placeholder="Ex: abc">
+
+<button onclick="verificar()">
+Testar Combinação
+</button>
+
+<div class="info">
+<span>Tentativas: <span id="tentativas">0</span></span>
+<span>Pontuação: <span id="pontos">100</span></span>
+</div>
+
+<div class="barra">
+<div class="progresso" id="barra"></div>
+</div>
+
+<div id="resultado"></div>
+
+<div class="historico">
+<h3>📜 Histórico</h3>
+<ul id="lista"></ul>
+</div>
+
+<footer>
+</footer>
+
+</div>
+
+<script>
+
+const letras = "abc";
+let senha = "";
+let tentativas = 0;
+let pontos = 100;
+
+for(let i=0;i<3;i++){
+    senha += letras[Math.floor(Math.random()*letras.length)];
+}
+
+function verificar(){
+
+    const entrada =
+    document.getElementById("palpite")
+    .value.toLowerCase();
+
+    if(entrada.length !== 3){
+        alert("Digite 3 letras.");
+        return;
+    }
+
+    tentativas++;
+
+    document.getElementById("tentativas")
+    .textContent = tentativas;
+
+    const item =
+    document.createElement("li");
+
+    item.textContent =
+    tentativaFormatada(entrada);
+
+    document
+    .getElementById("lista")
+    .appendChild(item);
+
+    let acertos = 0;
+
+    for(let i=0;i<3;i++){
+        if(entrada[i] === senha[i]){
+            acertos++;
+        }
+    }
+
+    const porcentagem =
+    (acertos/3)*100;
+
+    document
+    .getElementById("barra")
+    .style.width =
+    porcentagem + "%";
+
+    if(entrada === senha){
+
+        document
+        .getElementById("resultado")
+        .innerHTML =
+        "🎉 VOCÊ VENCEU!";
+
+        document
+        .getElementById("barra")
+        .style.width =
+        "100%";
+
+    }else{
+
+        pontos -= 5;
+
+        if(pontos < 0){
+            pontos = 0;
+        }
+
+        document
+        .getElementById("pontos")
+        .textContent =
+        pontos;
+
+        document
+        .getElementById("resultado")
+        .innerHTML =
+        "❌ Tente novamente";
+    }
+
+}
+
+function tentativaFormatada(txt){
+    return "Tentativa: " + txt;
+}
+
+</script>
+
+</body>
+</html>
